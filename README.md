@@ -40,7 +40,7 @@ L'ambiente è composto da due container Docker su una rete isolata (`172.30.0.0/
 Per riprodurre il laboratorio sul proprio computer (requisiti: **Docker** e **Docker Compose**):
 
 ```bash
-git clone https://://github.com
+git clone git@github.com:michelabs01/hardening-ssh-aziendale.git
 cd hardening-ssh-aziendale
 mkdir -p captures
 docker compose up -d --build
