@@ -35,6 +35,24 @@ L'ambiente è composto da due container Docker su una rete isolata (`172.30.0.0/
 * **`ssh-corp-server` (`172.30.0.10`):** Server Linux aziendale con OpenSSH Server.
 * **`ssh-admin-pc` (`172.30.0.100`):** Postazione dell'amministratore con client SSH, Nmap e Tshark.
 
+### Avvio dell'ambiente Docker (Quick Start)
+
+Per riprodurre il laboratorio sul proprio computer (requisiti: **Docker** e **Docker Compose**):
+
+```bash
+git clone https://github.com
+cd hardening-ssh-aziendale
+mkdir -p captures
+docker compose up -d --build
+docker exec -it ssh-admin-pc bash
+```
+
+**Spiegazione dei flag:**
+* **`-d`** (`docker compose up`): avvia i container in modalità *detached* (in background), lasciando il terminale disponibile.
+* **`--build`** (`docker compose up`): costruisce le immagini Docker partendo dai file `Dockerfile.server` e `Dockerfile.client` prima di avviarle.
+* **`-i`** (`docker exec`): mantiene aperto lo standard input (`STDIN`) per poter digitare comandi nel container.
+* **`-t`** (`docker exec`): alloca uno pseudo-terminale (`TTY`), offrendo una shell interattiva completa (`bash`).
+
 ### Generazione e installazione della chiave crittografica
 ```bash
 ssh-keygen -t ed25519 -C "sysadmin@corp-workstation" -f ~/.ssh/id_ed25519 -N ""
