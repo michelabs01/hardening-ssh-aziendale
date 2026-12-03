@@ -1,0 +1,32 @@
+services:
+  corp-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    container_name: ssh-corp-server
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    volumes:
+      - ./captures:/captures
+    networks:
+      ssh_net:
+        ipv4_address: 172.30.0.10
+
+  admin-pc:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    container_name: ssh-admin-pc
+    volumes:
+      - ./captures:/lab/captures
+    networks:
+      ssh_net:
+        ipv4_address: 172.30.0.100
+
+networks:
+  ssh_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
