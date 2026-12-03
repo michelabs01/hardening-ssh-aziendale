@@ -35,7 +35,7 @@ L'ambiente è composto da due container Docker su una rete isolata (`172.30.0.0/
 * **`ssh-corp-server` (`172.30.0.10`):** Server Linux aziendale con OpenSSH Server.
 * **`ssh-admin-pc` (`172.30.0.100`):** Postazione dell'amministratore con client SSH, Nmap e Tshark.
 
-### Avvio dell'ambiente Docker (Quick Start)
+### 🚀 Quick Start — Come riprodurre il laboratorio
 
 Per riprodurre il laboratorio sul proprio computer (requisiti: **Docker** e **Docker Compose**):
 
